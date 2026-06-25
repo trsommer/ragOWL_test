@@ -1,0 +1,11 @@
+services:
+  graphdb:
+    image: khaller/graphdb-free:10.6.0
+    container_name: graphdb-local
+    ports:
+      - "7200:7200"
+    volumes:
+      - graphdb-data:/graphdb/graphdb-data
+    environment:
+      - GDB_JAVA_OPTS=-Xmx2g -Dgraphdb.connector.port=7200
+    restart: unless-stopped
