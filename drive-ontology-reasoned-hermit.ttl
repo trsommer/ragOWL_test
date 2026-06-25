@@ -1,0 +1,2484 @@
+@prefix ns1: <http://example.com/driveontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///Users/trsommer/Documents/bachelor/ontology/drive-ontology-merged.owl> a owl:Ontology .
+
+<http://anonymous> a owl:Ontology .
+
+ns1:ArcticLowTempRule a ns1:ContextConstraintRule,
+        ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Arktische Tieftemperaturregel"@de,
+        "Arctic Low Temperature Rule"@en ;
+    ns1:constraintOperator ns1:AtMost ;
+    ns1:constraintPath ns1:operatingTempMin ;
+    ns1:constraintValue -30 ;
+    ns1:reason "Arktische Umgebungen erfordern Motoren für extreme Kälte (Mindestbetriebstemperatur -30°C oder niedriger)."@de,
+        "Arctic environments require motors rated for extreme cold (minimum operating temperature -30°C or lower)."@en ;
+    ns1:targetComponentClass ns1:Motor ;
+    ns1:triggerContext ns1:ArcticEnvironment .
+
+ns1:CleanroomLowEmissionRule a ns1:ContextConstraintRule,
+        ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Reinraum Niedrigemissionsregel"@de,
+        "Cleanroom Low Emission Rule"@en ;
+    ns1:constraintOperator ns1:AtMost ;
+    ns1:constraintPath ns1:backlash ;
+    ns1:constraintValue 2.0 ;
+    ns1:reason "Medizinische Reinraumanwendungen erfordern partikelarme Präzisionsgetriebe mit minimalem Spiel."@de,
+        "Medical cleanroom applications require low-particle-emission precision gearboxes with minimal backlash."@en ;
+    ns1:targetComponentClass ns1:Gearbox ;
+    ns1:triggerContext ns1:MedicalCleanroomEnvironment .
+
+ns1:DesertDustProtectionRule a ns1:ContextConstraintRule,
+        ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Wüstenstaubschutzregel"@de,
+        "Desert Dust Protection Rule"@en ;
+    ns1:constraintOperator ns1:AtLeast ;
+    ns1:constraintPath ns1:protectionClass ;
+    ns1:constraintValue ns1:IP65 ;
+    ns1:reason "Wüstenumgebungen bedeuten Staubbelastung und erfordern daher höheren Schutzgrad (IP65 oder besser)."@de,
+        "Desert environments imply dust exposure and therefore require higher ingress protection (IP65 or better)."@en ;
+    ns1:targetComponentClass ns1:Component ;
+    ns1:triggerContext ns1:DesertEnvironment .
+
+ns1:DetailedConfiguration a ns1:SelectionStage,
+        owl:NamedIndividual ;
+    rdfs:label "Detaillierte Konfiguration"@de,
+        "Detailed Configuration"@en ;
+    rdfs:comment "Detailed stage: specifying exact configuration options."@en .
+
+ns1:DutyContext a owl:Class ;
+    rdfs:label "Betriebsartkontext"@de,
+        "Duty Context"@en ;
+    rdfs:comment "Operational duty cycle or load pattern context."@en ;
+    rdfs:subClassOf ns1:OperatingContext .
+
+ns1:DynamicApplicationGearbox a owl:Class ;
+    rdfs:label "Dynamik-Getriebe"@de,
+        "Dynamic Application Gearbox"@en ;
+    rdfs:subClassOf ns1:ServoGearbox .
+
+ns1:Equals a ns1:ConstraintOperator,
+        owl:NamedIndividual ;
+    rdfs:label "Gleich"@de,
+        "Equals"@en ;
+    rdfs:comment "Value must equal constraint value."@en .
+
+ns1:FlangeMounted a ns1:MountingType,
+        owl:NamedIndividual ;
+    rdfs:label "Flanschmontage"@de,
+        "flange mounted"@en .
+
+ns1:FoodProductionWashdownRule a ns1:ContextConstraintRule,
+        ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Lebensmittelproduktion Abwaschbarkeitsregel"@de,
+        "Food Production Washdown Rule"@en ;
+    ns1:constraintOperator ns1:AtLeast ;
+    ns1:constraintPath ns1:protectionClass ;
+    ns1:constraintValue ns1:IP65 ;
+    ns1:reason "Lebensmittelproduktionsumgebungen erfordern Abwaschbarkeit, daher IP65 oder höherer Schutzgrad."@de,
+        "Food production environments require washdown capability, necessitating IP65 or higher protection."@en ;
+    ns1:targetComponentClass ns1:Component ;
+    ns1:triggerContext ns1:FoodProductionEnvironment .
+
+ns1:FootFlangeMounted a ns1:MountingType,
+        owl:NamedIndividual ;
+    rdfs:label "Fuß- und Flanschmontage"@de,
+        "foot and flange mounted"@en .
+
+ns1:FootMounted a ns1:MountingType,
+        owl:NamedIndividual ;
+    rdfs:label "Fußmontage"@de,
+        "foot mounted"@en .
+
+ns1:ForcedVentilation a ns1:CoolingType,
+        owl:NamedIndividual ;
+    rdfs:label "Zwangsbelüftung"@de,
+        "forced ventilation"@en ;
+    skos:altLabel "ForcedCooling"@en,
+        "ForcedVentilation"@en,
+        "forced cooling"@en .
+
+ns1:GearboxCategorySelectionProfile a ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Getriebe-Kategorieauswahlprofil"@de,
+        "Gearbox Category Selection Profile"@en ;
+    ns1:selectionStage ns1:ProductCategorySelection ;
+    ns1:targetComponentClass ns1:Gearbox ;
+    sh:property ns1:GearboxBacklashCriterion,
+        ns1:GearboxReductionRatioCriterion,
+        ns1:GearboxTorqueCriterion .
+
+ns1:MarineCorrosionProtectionRule a ns1:ContextConstraintRule,
+        ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Meereskorrosionsschutzregel"@de,
+        "Marine Corrosion Protection Rule"@en ;
+    ns1:constraintOperator ns1:AtLeast ;
+    ns1:constraintPath ns1:protectionClass ;
+    ns1:constraintValue ns1:IP66 ;
+    ns1:reason "Meeresumgebungen mit Salzsprühnebel erfordern maximalen Schutzgrad (IP66) gegen Korrosion."@de,
+        "Marine environments with salt spray require maximum ingress protection (IP66) to prevent corrosion."@en ;
+    ns1:targetComponentClass ns1:Component ;
+    ns1:triggerContext ns1:MarineEnvironment .
+
+ns1:MotorCategorySelectionProfile a ns1:SelectionProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Motor-Kategorieauswahlprofil"@de,
+        "Motor Category Selection Profile"@en ;
+    ns1:selectionStage ns1:ProductCategorySelection ;
+    ns1:targetComponentClass ns1:Motor ;
+    sh:property ns1:MotorFrequencyCriterion,
+        ns1:MotorPowerCriterion,
+        ns1:MotorTempRangeCriterion,
+        ns1:MotorVoltageCriterion .
+
+ns1:MotorFrequencyCriterion_EU a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motorfrequenz Standard (EU)"@de,
+        "Motor Frequency Default (EU)"@en ;
+    ns1:appliesWhenContext ns1:GermanyGridContext ;
+    ns1:defaultValue 50 ;
+    ns1:resolutionPolicy ns1:UseDefault ;
+    sh:message "Standard 50 Hz für europäisches Netz."@de,
+        "Defaulting to 50 Hz for European grid."@en ;
+    sh:path ns1:supplyFrequency .
+
+ns1:MotorFrequencyCriterion_NA a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motorfrequenz Standard (NA)"@de,
+        "Motor Frequency Default (NA)"@en ;
+    ns1:appliesWhenContext ns1:NorthAmericaGridContext ;
+    ns1:defaultValue 60 ;
+    ns1:resolutionPolicy ns1:UseDefault ;
+    sh:message "Standard 60 Hz für nordamerikanisches Netz."@de,
+        "Defaulting to 60 Hz for North American grid."@en ;
+    sh:path ns1:supplyFrequency .
+
+ns1:ShaftMounted a ns1:MountingType,
+        owl:NamedIndividual ;
+    rdfs:label "Wellenmontage"@de,
+        "shaft mounted"@en .
+
+ns1:SystemIntegration a ns1:SelectionStage,
+        owl:NamedIndividual ;
+    rdfs:label "Systemintegration"@de,
+        "System Integration"@en ;
+    rdfs:comment "Integration stage: combining components into complete systems."@en .
+
+ns1:applicationNote a owl:AnnotationProperty ;
+    rdfs:label "Anwendungshinweis"@de,
+        "application note"@en .
+
+ns1:appliesWhenContext a owl:ObjectProperty ;
+    rdfs:label "gilt bei Kontext"@de,
+        "applies when context"@en ;
+    rdfs:comment "This criterion or default applies only when the specified context is active."@en ;
+    rdfs:domain ns1:SelectionCriterion ;
+    rdfs:range ns1:OperatingContext .
+
+ns1:brakingResistor a owl:DatatypeProperty ;
+    rdfs:label "Bremswiderstand"@de,
+        "braking resistor"@en ;
+    rdfs:domain ns1:DriveController ;
+    rdfs:range xsd:boolean .
+
+ns1:brakingTorque a owl:DatatypeProperty ;
+    rdfs:label "Bremsmoment"@de,
+        "braking torque"@en ;
+    rdfs:domain ns1:Brake ;
+    rdfs:range xsd:decimal .
+
+ns1:catalogNumber a owl:AnnotationProperty ;
+    rdfs:label "Bestellnummer"@de,
+        "catalog number"@en ;
+    rdfs:domain ns1:Component .
+
+ns1:cheaperThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "günstiger als"@de,
+        "cheaper than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:compatibleWith a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "kompatibel mit"@de,
+        "compatible with"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range ns1:Component .
+
+ns1:constraintOperator a owl:ObjectProperty ;
+    rdfs:label "Einschränkungsoperator"@de,
+        "constraint operator"@en ;
+    rdfs:comment "The comparison operator for this constraint."@en ;
+    rdfs:domain ns1:ContextConstraintRule ;
+    rdfs:range ns1:ConstraintOperator .
+
+ns1:constraintPath a rdf:Property ;
+    rdfs:label "Einschränkungspfad"@de,
+        "constraint path"@en ;
+    rdfs:comment "The property path this constraint applies to."@en ;
+    rdfs:domain ns1:ContextConstraintRule .
+
+ns1:constraintValue a rdf:Property ;
+    rdfs:label "Einschränkungswert"@de,
+        "constraint value"@en ;
+    rdfs:comment "The value to compare against."@en ;
+    rdfs:domain ns1:ContextConstraintRule .
+
+ns1:defaultValue a rdf:Property ;
+    rdfs:label "Standardwert"@de,
+        "default value"@en ;
+    rdfs:comment "Default value to use when resolution policy permits."@en ;
+    rdfs:domain ns1:SelectionCriterion .
+
+ns1:failSafe a owl:DatatypeProperty ;
+    rdfs:label "federkraftbetätigt"@de,
+        "fail safe"@en ;
+    rdfs:domain ns1:Brake ;
+    rdfs:range xsd:boolean .
+
+ns1:hasBrake a owl:ObjectProperty ;
+    rdfs:label "hat Bremse"@de,
+        "has brake"@en ;
+    rdfs:domain ns1:DriveSystem ;
+    rdfs:range ns1:Brake .
+
+ns1:hasController a owl:ObjectProperty ;
+    rdfs:label "hat Frequenzumrichter"@de,
+        "has controller"@en ;
+    rdfs:domain ns1:DriveSystem ;
+    rdfs:range ns1:DriveController .
+
+ns1:hasDriveController a owl:ObjectProperty ;
+    rdfs:label "hat Antriebsumrichter"@de,
+        "has drive controller"@en ;
+    rdfs:domain ns1:DriveSystem ;
+    rdfs:range ns1:DriveController .
+
+ns1:hasGearbox a owl:ObjectProperty ;
+    rdfs:label "hat Getriebe"@de,
+        "has gearbox"@en ;
+    rdfs:domain ns1:DriveSystem ;
+    rdfs:range ns1:Gearbox .
+
+ns1:hasMotor a owl:ObjectProperty ;
+    rdfs:label "hat Motor"@de,
+        "has motor"@en ;
+    rdfs:domain ns1:DriveSystem ;
+    rdfs:range ns1:Motor .
+
+ns1:insulationClass a owl:ObjectProperty ;
+    rdfs:label "Isolierklasse"@de,
+        "insulation class"@en ;
+    rdfs:domain ns1:Motor ;
+    rdfs:range ns1:InsulationClass .
+
+ns1:lessOptionsThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "weniger Optionen als"@de,
+        "fewer options than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:lessPreciseThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "unpräziser als"@de,
+        "less precise than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:loadType a owl:ObjectProperty ;
+    rdfs:label "Lasttyp"@de,
+        "load type"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range ns1:LoadType .
+
+ns1:louderThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "lauter als"@de,
+        "louder than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:manufacturer a owl:AnnotationProperty ;
+    rdfs:label "Hersteller"@de,
+        "manufacturer"@en ;
+    rdfs:domain ns1:Component .
+
+ns1:maxAxialLoad a owl:DatatypeProperty ;
+    rdfs:label "max. Axiallast"@de,
+        "max. axial load"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range xsd:decimal .
+
+ns1:maxRadialLoad a owl:DatatypeProperty ;
+    rdfs:label "max. Querkraft"@de,
+        "max. radial load"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range xsd:decimal .
+
+ns1:meetsRequirementsOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "erfüllt Anforderungen von"@de,
+        "meets requirements of"@en ;
+    rdfs:domain ns1:InsulationClass ;
+    rdfs:range ns1:InsulationClass .
+
+ns1:moreEfficientThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "effizienter als"@de,
+        "more efficient than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:moreExpensiveThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "teurer als"@de,
+        "more expensive than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:moreOptionsThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "mehr Optionen als"@de,
+        "more options than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:morePreciseThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "präziser als"@de,
+        "more precise than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:motorMounting a owl:ObjectProperty ;
+    rdfs:label "Motoranbau"@de,
+        "motor mounting"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:MotorMounting .
+
+ns1:mountingType a owl:ObjectProperty ;
+    rdfs:label "Einbauart"@de,
+        "mounting type"@en ;
+    rdfs:domain ns1:Gearbox ;
+    rdfs:range ns1:MountingType .
+
+ns1:outputConfiguration a owl:ObjectProperty ;
+    rdfs:label "Abtriebsausführung"@de,
+        "output configuration"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:OutputConfiguration .
+
+ns1:powerFlow a owl:ObjectProperty ;
+    rdfs:label "Kraftfluss"@de,
+        "power flow"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:PowerFlow .
+
+ns1:price a owl:DatatypeProperty ;
+    rdfs:label "Preis"@de,
+        "price"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:decimal .
+
+ns1:productReference a owl:AnnotationProperty ;
+    rdfs:label "Produktbezeichnung"@de,
+        "product reference"@en ;
+    rdfs:domain ns1:Component .
+
+ns1:protectionRating a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "Schutzart"@de,
+        "protection rating"@en ;
+    rdfs:domain ns1:ProtectionClass ;
+    rdfs:range ns1:ProtectionClass .
+
+ns1:quieterThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "leiser als"@de,
+        "quieter than"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:ServoGearbox .
+
+ns1:ratedSpeed a owl:DatatypeProperty ;
+    rdfs:label "Nenndrehzahl"@de,
+        "rated speed"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range xsd:integer .
+
+ns1:reason a owl:AnnotationProperty ;
+    rdfs:label "Begründung"@de,
+        "reason"@en ;
+    rdfs:comment "Human-readable explanation for why this constraint exists."@en .
+
+ns1:reductionRatioMax a owl:DatatypeProperty ;
+    rdfs:label "Übersetzung Max"@de,
+        "reduction ratio max"@en ;
+    rdfs:domain ns1:Gearbox ;
+    rdfs:range xsd:integer .
+
+ns1:resolutionPolicy a owl:ObjectProperty ;
+    rdfs:label "Auflösungsstrategie"@de,
+        "resolution policy"@en ;
+    rdfs:comment "How to resolve this criterion if not provided by user."@en ;
+    rdfs:domain ns1:SelectionCriterion ;
+    rdfs:range ns1:ResolutionPolicy .
+
+ns1:selectionStage a owl:ObjectProperty ;
+    rdfs:label "Auswahlstufe"@de,
+        "selection stage"@en ;
+    rdfs:comment "The stage in the selection process where this profile applies."@en ;
+    rdfs:domain ns1:SelectionProfile ;
+    rdfs:range ns1:SelectionStage .
+
+ns1:seriesName a owl:AnnotationProperty ;
+    rdfs:label "Baureihenbezeichnung"@de,
+        "series name"@en ;
+    rdfs:domain ns1:ServoGearbox .
+
+ns1:shockLoadFactor a owl:DatatypeProperty ;
+    rdfs:label "Stoßlastfaktor"@de,
+        "shock load factor"@en ;
+    rdfs:domain ns1:Gearbox ;
+    rdfs:range xsd:decimal .
+
+ns1:targetComponentClass a owl:ObjectProperty ;
+    rdfs:label "Zielkomponentenklasse"@de,
+        "target component class"@en ;
+    rdfs:comment "The component class this profile applies to."@en ;
+    rdfs:domain ns1:SelectionProfile ;
+    rdfs:range owl:Class .
+
+ns1:triggerContext a owl:ObjectProperty ;
+    rdfs:label "Auslösekontext"@de,
+        "trigger context"@en ;
+    rdfs:comment "The operating context that activates this rule."@en ;
+    rdfs:domain ns1:ContextConstraintRule ;
+    rdfs:range ns1:OperatingContext .
+
+ns1:weight a owl:DatatypeProperty ;
+    rdfs:label "Gewicht"@de,
+        "weight"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:decimal .
+
+<http://inferrences> a owl:Ontology .
+
+rdf:Description a owl:AllDisjointClasses ;
+    owl:members ( ns1:OutputConfiguration ns1:Application ns1:PowerFlow ns1:MotorMounting ns1:GearStages ns1:LoadType ns1:CoolingType ns1:InsulationClass ns1:ProtectionClass ns1:MountingType ),
+        ( ns1:PlanetaryGearbox ns1:BevelGearbox ns1:CycloidalGearbox ) .
+
+ns1:ArcticEnvironment a ns1:EnvironmentContext,
+        owl:NamedIndividual ;
+    rdfs:label "Arktische Umgebung"@de,
+        "arctic environment"@en ;
+    rdfs:comment "Extremely cold environment with temperatures below -20°C."@en ;
+    skos:altLabel "Frost"@de,
+        "Minustemperaturen"@de,
+        "arktisch"@de,
+        "kalt"@de,
+        "arctic"@en,
+        "cold"@en,
+        "freezing"@en,
+        "polar"@en,
+        "sub-zero"@en .
+
+ns1:DesertEnvironment a ns1:EnvironmentContext,
+        owl:NamedIndividual ;
+    rdfs:label "Wüstenumgebung"@de,
+        "desert environment"@en ;
+    rdfs:comment "Hot, dry, dusty environment with high particulate exposure."@en ;
+    skos:altLabel "Wüste"@de,
+        "sandig"@de,
+        "staubig"@de,
+        "trocken"@de,
+        "arid"@en,
+        "desert"@en,
+        "dry climate"@en,
+        "dusty"@en,
+        "sand"@en .
+
+ns1:FlyingSawWoodworking a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Fliegende Säge in der Holzbearbeitung"@de,
+        "Flying saw in woodworking"@en ;
+    ns1:applicationNote "Flying saws make right-angle cuts through boards while conveyor belt is running. Requires precise movements and dynamics."@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_PSF .
+
+ns1:FoodProductionEnvironment a ns1:IndustryContext,
+        owl:NamedIndividual ;
+    rdfs:label "Lebensmittelproduktionsumgebung"@de,
+        "food production environment"@en ;
+    rdfs:comment "Food and beverage production requiring washdown capability and hygiene standards."@en ;
+    skos:altLabel "Getränke"@de,
+        "Hygiene"@de,
+        "Lebensmittel"@de,
+        "Molkerei"@de,
+        "abwaschbar"@de,
+        "bakery"@en,
+        "beverage"@en,
+        "dairy"@en,
+        "easy to clean"@en,
+        "food processing"@en,
+        "food production"@en,
+        "hygiene"@en,
+        "washdown"@en .
+
+ns1:GearboxBacklashCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Getriebespielkriterium"@de,
+        "Gearbox Backlash Criterion"@en ;
+    ns1:resolutionPolicy ns1:OptionalScore ;
+    sh:message "Welches maximale Spiel ist für Präzisionsanforderungen akzeptabel?"@de,
+        "What maximum backlash is acceptable for precision requirements?"@en ;
+    sh:minCount 0 ;
+    sh:path ns1:backlash .
+
+ns1:GearboxReductionRatioCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Getriebeübersetzungskriterium"@de,
+        "Gearbox Reduction Ratio Criterion"@en ;
+    ns1:resolutionPolicy ns1:OptionalScore ;
+    sh:message "Welcher Übersetzungsbereich wird benötigt?"@de,
+        "What reduction ratio range is needed?"@en ;
+    sh:minCount 0 ;
+    sh:path ns1:reductionRatioMin .
+
+ns1:GearboxTorqueCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Getriebemomentkriterium"@de,
+        "Gearbox Torque Criterion"@en ;
+    ns1:resolutionPolicy ns1:AskUser ;
+    sh:message "Welches Nennmoment wird benötigt?"@de,
+        "What nominal torque is required?"@en ;
+    sh:minCount 1 ;
+    sh:path ns1:nominalTorque .
+
+ns1:GermanyGridContext a ns1:RegionContext,
+        owl:NamedIndividual ;
+    rdfs:label "Deutschland Netzkontext"@de,
+        "Germany grid context"@en ;
+    rdfs:comment "European/German electrical grid with 50 Hz frequency standard."@en ;
+    skos:altLabel "50Hz"@de,
+        "Deutschland"@de,
+        "Europa"@de,
+        "deutsches Netz"@de,
+        "50Hz"@en,
+        "EU"@en,
+        "Europe"@en,
+        "German grid"@en,
+        "Germany"@en .
+
+ns1:HighLateralForceApplication a owl:Class ;
+    rdfs:label "Anwendung mit hoher Querkraft"@de,
+        "High Lateral Force Application"@en ;
+    rdfs:subClassOf ns1:ServoApplication .
+
+ns1:InferFromContext a ns1:ResolutionPolicy,
+        owl:NamedIndividual ;
+    rdfs:label "Aus Kontext ableiten"@de,
+        "Infer From Context"@en ;
+    rdfs:comment "Derive value from detected operating context."@en .
+
+ns1:LimitedSpaceApplication a owl:Class ;
+    rdfs:label "Anwendung mit begrenztem Bauraum"@de,
+        "Limited Space Application"@en ;
+    rdfs:subClassOf ns1:ServoApplication .
+
+ns1:LowDynamicApplication a owl:Class ;
+    rdfs:label "Anwendung mit wenig Dynamik"@de,
+        "Low Dynamic Application"@en ;
+    rdfs:subClassOf ns1:ServoApplication .
+
+ns1:LowDynamicsLowPrecision a ns1:LowDynamicApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Anwendung mit wenig Dynamik und geringer Präzision"@de,
+        "Applications with low dynamic range and minimal precision"@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_PSC .
+
+ns1:MarineEnvironment a ns1:EnvironmentContext,
+        owl:NamedIndividual ;
+    rdfs:label "Meeresumgebung"@de,
+        "marine environment"@en ;
+    rdfs:comment "Coastal or offshore environment with salt spray and high humidity."@en ;
+    skos:altLabel "Hafen"@de,
+        "Küste"@de,
+        "Meer"@de,
+        "Salzwasser"@de,
+        "maritim"@de,
+        "coastal"@en,
+        "harbor"@en,
+        "marine"@en,
+        "offshore"@en,
+        "port"@en,
+        "saltwater"@en .
+
+ns1:MedicalCleanroomEnvironment a ns1:IndustryContext,
+        owl:NamedIndividual ;
+    rdfs:label "Medizinischer Reinraum"@de,
+        "medical cleanroom environment"@en ;
+    rdfs:comment "Cleanroom environment for medical or pharmaceutical applications requiring low particle emission."@en ;
+    skos:altLabel "Krankenhaus"@de,
+        "Reinraum"@de,
+        "medizinisch"@de,
+        "pharmazeutisch"@de,
+        "steril"@de,
+        "cleanroom"@en,
+        "hospital"@en,
+        "medical"@en,
+        "pharmaceutical"@en,
+        "sterile"@en .
+
+ns1:MotorFrequencyCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motorfrequenzkriterium"@de,
+        "Motor Frequency Criterion"@en ;
+    ns1:resolutionPolicy ns1:InferFromContext ;
+    sh:message "Welche Netzfrequenz ist verfügbar?"@de,
+        "Which grid frequency is available?"@en ;
+    sh:minCount 1 ;
+    sh:path ns1:supplyFrequency .
+
+ns1:MotorPowerCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motorleistungskriterium"@de,
+        "Motor Power Criterion"@en ;
+    ns1:resolutionPolicy ns1:AskUser ;
+    sh:message "Welche Nennleistung wird benötigt?"@de,
+        "What nominal power is required?"@en ;
+    sh:minCount 1 ;
+    sh:path ns1:nominalPower .
+
+ns1:MotorTempRangeCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motortemperaturbereichskriterium"@de,
+        "Motor Temperature Range Criterion"@en ;
+    ns1:resolutionPolicy ns1:OptionalScore ;
+    sh:message "Was ist die maximale Umgebungstemperatur?"@de,
+        "What is the maximum ambient temperature?"@en ;
+    sh:minCount 0 ;
+    sh:path ns1:operatingTempMax .
+
+ns1:MotorVoltageCriterion a ns1:SelectionCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Motorspannungskriterium"@de,
+        "Motor Voltage Criterion"@en ;
+    ns1:resolutionPolicy ns1:AskUser ;
+    sh:message "Welche Versorgungsspannung steht am Einbauort zur Verfügung?"@de,
+        "Which supply voltage is available at the installation site?"@en ;
+    sh:minCount 1 ;
+    sh:path ns1:supplyVoltage .
+
+ns1:NaturalCooling a ns1:CoolingType,
+        owl:NamedIndividual ;
+    rdfs:label "Natürliche Kühlung"@de,
+        "natural cooling"@en .
+
+ns1:NorthAmericaGridContext a ns1:RegionContext,
+        owl:NamedIndividual ;
+    rdfs:label "Nordamerika Netzkontext"@de,
+        "North America grid context"@en ;
+    rdfs:comment "North American electrical grid with 60 Hz frequency standard."@en ;
+    skos:altLabel "60Hz"@de,
+        "Kanada"@de,
+        "Nordamerika"@de,
+        "USA"@de,
+        "60Hz"@en,
+        "Canada"@en,
+        "NEMA"@en,
+        "North America"@en,
+        "USA"@en .
+
+ns1:SteelMillApplication a owl:Class ;
+    rdfs:label "Stahlwerk-Anwendung"@de,
+        "Steel Mill Application"@en ;
+    rdfs:subClassOf ns1:CraneApplication .
+
+ns1:System_CraneHeavyDuty_690V a ns1:DriveSystem,
+        owl:NamedIndividual ;
+    rdfs:label "Kran Schwerlast 690V System"@de,
+        "Crane Heavy Duty 690V System"@en ;
+    ns1:applicationNote "Suitable for steel mill environments up to 80°C. Shock load rating IEC S3."@en ;
+    ns1:hasBrake ns1:Brake_SEW_BM15 ;
+    ns1:hasDriveController ns1:Controller_SEW_MOVI7_690V ;
+    ns1:hasGearbox ns1:Gearbox_BSF ;
+    ns1:hasMotor ns1:Motor_SEW_CM90L ;
+    ns1:suitableFor ns1:CraneApplication .
+
+ns1:coolingType a owl:ObjectProperty ;
+    rdfs:label "Kühlungsart"@de,
+        "cooling type"@en ;
+    rdfs:domain ns1:Motor ;
+    rdfs:range ns1:CoolingType .
+
+ns1:hasSuitableDrive a owl:ObjectProperty ;
+    rdfs:label "hat geeigneten Antrieb"@de,
+        "has suitable drive"@en ;
+    rdfs:domain ns1:Application ;
+    rdfs:range ns1:Component ;
+    owl:inverseOf ns1:suitableFor .
+
+ns1:nominalPower a owl:DatatypeProperty ;
+    rdfs:label "Nennleistung"@de,
+        "nominal power"@en ;
+    rdfs:domain ns1:Motor ;
+    rdfs:range xsd:decimal .
+
+ns1:nominalTorque a owl:DatatypeProperty ;
+    rdfs:label "Nennmoment"@de,
+        "nominal torque"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:decimal .
+
+ns1:operatingTempMin a owl:DatatypeProperty ;
+    rdfs:label "min. Betriebstemperatur"@de,
+        "min. operating temperature"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:integer .
+
+ns1:reductionRatioMin a owl:DatatypeProperty ;
+    rdfs:label "Übersetzung Min"@de,
+        "reduction ratio min"@en ;
+    rdfs:domain ns1:Gearbox ;
+    rdfs:range xsd:integer .
+
+ns1:supplyVoltage a owl:DatatypeProperty ;
+    rdfs:label "Versorgungsspannung"@de,
+        "supply voltage"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:integer .
+
+ns1:AtMost a ns1:ConstraintOperator,
+        owl:NamedIndividual ;
+    rdfs:label "Höchstens"@de,
+        "At Most"@en ;
+    rdfs:comment "Value must be less than or equal to constraint value."@en .
+
+ns1:Brake_SEW_BM15 a ns1:Brake,
+        owl:NamedIndividual ;
+    rdfs:label "SEW BM15 Brake"@en ;
+    ns1:brakingTorque 25.0 ;
+    ns1:catalogNumber "BM15-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Motor_SEW_CM90L ;
+    ns1:failSafe true ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:operatingTempMax 100 ;
+    ns1:productReference "BM15"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 .
+
+ns1:Brake_Siemens_2LB a ns1:Brake,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens 2LB Bremse"@de,
+        "Siemens 2LB Brake"@en ;
+    ns1:brakingTorque 32.0 ;
+    ns1:catalogNumber "SI-2LB-007"^^xsd:string ;
+    ns1:compatibleWith ns1:Motor_Siemens_1PH8 ;
+    ns1:failSafe true ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:operatingTempMax 65 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "2LB"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 ;
+    ns1:weight 5.4 .
+
+ns1:FlangeBlockWithIndexHole a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Flanschblock mit Indexbohrung"@de,
+        "flange block with index hole"@en ;
+    skos:altLabel "C"@en .
+
+ns1:IP55 a ns1:ProtectionClass,
+        owl:NamedIndividual ;
+    rdfs:label "IP55"@de,
+        "IP55"@en ;
+    ns1:protectionRating ns1:IP54 ;
+    skos:altLabel "IP 55"@de .
+
+ns1:IndustryContext a owl:Class ;
+    rdfs:label "Branchenkontext"@de,
+        "Industry Context"@en ;
+    rdfs:comment "Industry-specific requirements (food production, medical, etc.)."@en ;
+    rdfs:subClassOf ns1:OperatingContext .
+
+ns1:Motor_BasicAC a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Einfacher AC-Motor"@de,
+        "Basic AC Motor"@en ;
+    ns1:catalogNumber "BASIC-AC-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P10G ;
+    ns1:coolingType ns1:NaturalCooling ;
+    ns1:insulationClass ns1:InsulationClassB ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "GenericDrive"^^xsd:string ;
+    ns1:nominalPower 2.2 ;
+    ns1:nominalTorque 14.0 ;
+    ns1:operatingTempMax 55 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "BASIC-AC"^^xsd:string ;
+    ns1:protectionClass ns1:IP66 ;
+    ns1:suitableFor ns1:PortainerCraneOp ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 26.0 .
+
+ns1:Motor_SEW_CM71M_NA a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM71M NA Palettierer"@de,
+        "SEW CM71M NA palletizer"@en ;
+    ns1:catalogNumber "7654321-NA"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_PSC ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassF ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 1.5 ;
+    ns1:nominalTorque 10.0 ;
+    ns1:operatingTempMax 75 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "CM71M-NA"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 ;
+    ns1:suitableFor ns1:PackagingMachinePalletizer ;
+    ns1:supplyFrequency 60 ;
+    ns1:supplyVoltage 480 .
+
+ns1:Motor_TestFan60A a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Lueftergekuehlter Testmotor 60A"@de,
+        "Fan-Cooled Test Motor 60A"@en ;
+    ns1:catalogNumber "LDT-60A"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P11G ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassF ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "LabDrive"^^xsd:string ;
+    ns1:nominalPower 3.1 ;
+    ns1:nominalTorque 18.0 ;
+    ns1:operatingTempMax 60 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "TEST-FAN-60A"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 29.0 .
+
+ns1:Motor_TestFan60B a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Lueftergekuehlter Testmotor 60B"@de,
+        "Fan-Cooled Test Motor 60B"@en ;
+    ns1:catalogNumber "LDT-60B"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P10G ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassF ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "LabDrive"^^xsd:string ;
+    ns1:nominalPower 4.0 ;
+    ns1:nominalTorque 22.0 ;
+    ns1:operatingTempMax 60 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "TEST-FAN-60B"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 ;
+    ns1:suitableFor ns1:TextileWinderSystem ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 33.0 .
+
+ns1:Motor_TestSelf85 a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Selbstgekuehlter Testmotor 85"@de,
+        "Self-Cooled Test Motor 85"@en ;
+    ns1:catalogNumber "LDT-85S"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P11G ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "LabDrive"^^xsd:string ;
+    ns1:nominalPower 4.8 ;
+    ns1:nominalTorque 30.0 ;
+    ns1:operatingTempMax 85 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "TEST-SELF-85"^^xsd:string ;
+    ns1:protectionClass ns1:IP66 ;
+    ns1:suitableFor ns1:SteelMillCraneOp ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 36.0 .
+
+ns1:ProductCategorySelection a ns1:SelectionStage,
+        owl:NamedIndividual ;
+    rdfs:label "Produktkategorieauswahl"@de,
+        "Product Category Selection"@en ;
+    rdfs:comment "Initial stage: selecting product category and basic parameters."@en .
+
+ns1:RegionContext a owl:Class ;
+    rdfs:label "Regionalkontext"@de,
+        "Region Context"@en ;
+    rdfs:comment "Geographic or regulatory region affecting standards and defaults."@en ;
+    rdfs:subClassOf ns1:OperatingContext .
+
+ns1:System_CNCPrecisionCell a ns1:DriveSystem,
+        owl:NamedIndividual ;
+    rdfs:label "CNC-Präzisionszellen-Antriebssystem"@de,
+        "CNC Precision Cell Drive System"@en ;
+    ns1:applicationNote "Precision multi-axis cell for machining and wafer-handling style positioning tasks."^^xsd:string ;
+    ns1:hasBrake ns1:Brake_Siemens_2LB ;
+    ns1:hasController ns1:Controller_Siemens_SINAMICS_S210 ;
+    ns1:hasGearbox ns1:Gearbox_ZN2 ;
+    ns1:hasMotor ns1:Motor_Siemens_1PH8 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis,
+        ns1:WaferHandlerUltraPrecision .
+
+ns1:System_HighTempCraneUpgrade a ns1:DriveSystem,
+        owl:NamedIndividual ;
+    rdfs:label "Hochtemperatur-Kran-Upgrade-System"@de,
+        "High Temperature Crane Upgrade System"@en ;
+    ns1:applicationNote "Robust retrofit package for crane duty in elevated ambient temperatures with high radial load demand."^^xsd:string ;
+    ns1:hasBrake ns1:Brake_SEW_BM30 ;
+    ns1:hasController ns1:Controller_SEW_MOVIC_A ;
+    ns1:hasGearbox ns1:Gearbox_BSF2 ;
+    ns1:hasMotor ns1:Motor_SEW_CM132F ;
+    ns1:suitableFor ns1:CraneApplication,
+        ns1:HighLateralForces .
+
+ns1:System_Palletizer a ns1:DriveSystem,
+        owl:NamedIndividual ;
+    rdfs:label "Palettierer-Antriebssystem"@de,
+        "Palletizer Drive System"@en ;
+    ns1:applicationNote "Compact palletizing robot drive with excellent positioning characteristics."@en ;
+    ns1:hasGearbox ns1:Gearbox_PSF ;
+    ns1:hasMotor ns1:Motor_SEW_CM71M ;
+    ns1:suitableFor ns1:PackagingMachinePalletizer,
+        ns1:SystemApplication .
+
+ns1:System_PrecisionLabeling a ns1:DriveSystem,
+        owl:NamedIndividual ;
+    rdfs:label "Präzises Etikettiersystem"@de,
+        "Precision Labeling System"@en ;
+    ns1:applicationNote "High-precision labeling for beverage industry with dynamic cycle requirements."@en ;
+    ns1:hasGearbox ns1:Gearbox_P5G ;
+    ns1:hasMotor ns1:Motor_Siemens_1FK7 ;
+    ns1:suitableFor ns1:HighPrecisionApplication,
+        ns1:SystemApplication .
+
+ns1:UseDefault a ns1:ResolutionPolicy,
+        owl:NamedIndividual ;
+    rdfs:label "Standard verwenden"@de,
+        "Use Default"@en ;
+    rdfs:comment "Use the specified default value."@en .
+
+ns1:operatingTempMax a owl:DatatypeProperty ;
+    rdfs:label "max. Betriebstemperatur"@de,
+        "max. operating temperature"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:integer .
+
+ns1:suitableFor a owl:ObjectProperty ;
+    rdfs:label "geeignet für"@de,
+        "suitable for"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range ns1:Application ;
+    owl:inverseOf ns1:hasSuitableDrive .
+
+ns1:AskUser a ns1:ResolutionPolicy,
+        owl:NamedIndividual ;
+    rdfs:label "Benutzer fragen"@de,
+        "Ask User"@en ;
+    rdfs:comment "Prompt the user to provide this value."@en .
+
+ns1:AtLeast a ns1:ConstraintOperator,
+        owl:NamedIndividual ;
+    rdfs:label "Mindestens"@de,
+        "At Least"@en ;
+    rdfs:comment "Value must be greater than or equal to constraint value."@en .
+
+ns1:Brake_SEW_BM30 a ns1:Brake,
+        owl:NamedIndividual ;
+    rdfs:label "SEW BM30 Bremse"@de,
+        "SEW BM30 Brake"@en ;
+    ns1:brakingTorque 40.0 ;
+    ns1:catalogNumber "BM30-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM132F ;
+    ns1:failSafe true ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:operatingTempMax 70 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "BM30"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:weight 6.8 .
+
+ns1:Controller_Siemens_SINAMICS_S120_690V a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens SINAMICS S120 690V"@de,
+        "Siemens SINAMICS S120 690V"@en ;
+    ns1:brakingResistor true ;
+    ns1:catalogNumber "SI-S120-690"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF2,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM188H ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:operatingTempMax 70 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "SINAMICS-S120-690V"^^xsd:string ;
+    ns1:protectionClass ns1:IP55 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 8.4 .
+
+ns1:Controller_Siemens_SINAMICS_S210_690V a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens SINAMICS S210 690V"@de,
+        "Siemens SINAMICS S210 690V"@en ;
+    ns1:brakingResistor true ;
+    ns1:catalogNumber "SI-S210-690"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN2,
+        ns1:Motor_Siemens_1PH8_690V ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:operatingTempMax 55 ;
+    ns1:operatingTempMin 0 ;
+    ns1:productReference "SINAMICS-S210-690V"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 6.5 .
+
+ns1:EnvironmentContext a owl:Class ;
+    rdfs:label "Umgebungskontext"@de,
+        "Environment Context"@en ;
+    rdfs:comment "Physical environment characteristics (temperature, dust, moisture, etc.)."@en ;
+    rdfs:subClassOf ns1:OperatingContext .
+
+ns1:InsulationClassB a ns1:InsulationClass,
+        owl:NamedIndividual ;
+    rdfs:label "Isolierklasse B"@de,
+        "Insulation Class B"@en .
+
+ns1:LabelingMachineBeverage a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Etikettiermaschine in der Getränkeindustrie"@de,
+        "Labeling machine in the beverage industry"@en ;
+    ns1:applicationNote "Labeling machines require precise label positioning and high dynamics."@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G .
+
+ns1:Motor_SEW_CM71M a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM71M"@en ;
+    ns1:catalogNumber "7654321"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_PSC ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassF ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 1.5 ;
+    ns1:nominalTorque 10.0 ;
+    ns1:operatingTempMax 75 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "CM71M"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 ;
+    ns1:suitableFor ns1:HoistApplication ;
+    ns1:supplyVoltage 400 .
+
+ns1:Motor_SEW_CM90L_Outdoor a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM90L outdoor"@de,
+        "SEW CM90L outdoor"@en ;
+    ns1:catalogNumber "1234567-OUT"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 3.5 ;
+    ns1:nominalTorque 22.0 ;
+    ns1:operatingTempMax 80 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM90L-OUT"^^xsd:string ;
+    ns1:protectionClass ns1:IP66 ;
+    ns1:suitableFor ns1:HoistApplication,
+        ns1:PortainerCraneOp ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 37.0 .
+
+ns1:OptionalScore a ns1:ResolutionPolicy,
+        owl:NamedIndividual ;
+    rdfs:label "Optionale Bewertung"@de,
+        "Optional Score"@en ;
+    rdfs:comment "Optional criterion used for ranking, not required."@en .
+
+ns1:Perpendicular a ns1:PowerFlow,
+        owl:NamedIndividual ;
+    rdfs:label "rechtwinklig"@de,
+        "perpendicular"@en .
+
+ns1:TextileWinderSystem a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Textilwickelsystem"@de,
+        "Textile winding system"@en ;
+    ns1:applicationNote "Continuous winding process with synchronized tension and speed control in textile production lines."^^xsd:string ;
+    ns1:hasSuitableDrive ns1:Gearbox_P9G,
+        ns1:Motor_SEW_CM132F,
+        ns1:Motor_TestFan60B .
+
+ns1:backlash a owl:DatatypeProperty ;
+    rdfs:label "Spiel"@de,
+        "backlash"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range xsd:decimal .
+
+ns1:protectionClass a owl:ObjectProperty ;
+    rdfs:label "Schutzart"@de,
+        "protection class"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range ns1:ProtectionClass .
+
+ns1:supplyFrequency a owl:DatatypeProperty ;
+    rdfs:label "Netzfrequenz"@de,
+        "supply frequency"@en ;
+    rdfs:comment "Grid frequency in Hz (typically 50 or 60)"@en ;
+    rdfs:domain ns1:Component ;
+    rdfs:range xsd:integer .
+
+ns1:BevelGearbox a owl:Class ;
+    rdfs:label "Kegelradgetriebe"@de,
+        "Bevel Gearbox"@en ;
+    rdfs:subClassOf ns1:ServoGearbox .
+
+ns1:ConstraintOperator a owl:Class ;
+    rdfs:label "Einschränkungsoperator"@de,
+        "Constraint Operator"@en ;
+    rdfs:comment "Comparison operator for constraint rules (AtLeast, Equals, AtMost)."@en .
+
+ns1:Controller_SEW_MOVI7 a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "SEW MOVI7 Controller"@en ;
+    ns1:catalogNumber "MOVI7-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF,
+        ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_PSF ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:operatingTempMax 60 ;
+    ns1:operatingTempMin 0 ;
+    ns1:productReference "MOVI7"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:supplyVoltage 400 .
+
+ns1:Controller_Siemens_SINAMICS_S210 a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens SINAMICS S210"@de,
+        "Siemens SINAMICS S210"@en ;
+    ns1:catalogNumber "SI-S210-010"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN2,
+        ns1:Motor_Siemens_1PH8 ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:operatingTempMax 55 ;
+    ns1:operatingTempMin 0 ;
+    ns1:productReference "SINAMICS-S210"^^xsd:string ;
+    ns1:protectionClass ns1:IP54 ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 6.2 .
+
+ns1:CycloidalGearbox a owl:Class ;
+    rdfs:label "Zykloidgetriebe"@de,
+        "Cycloidal Gearbox"@en ;
+    rdfs:subClassOf ns1:ServoGearbox .
+
+ns1:MotorMounting a owl:Class ;
+    rdfs:label "Motoranbau"@de,
+        "Motor Mounting"@en .
+
+ns1:PackagingMachinePalletizer a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Verpackungsmaschinen-Palletierer"@de,
+        "Packaging machine palletizer"@en ;
+    ns1:applicationNote "Palletizing robots require small, lightweight servo gearboxes with good positioning capabilities."@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Motor_SEW_CM71M_NA,
+        ns1:System_Palletizer .
+
+ns1:PowerFlow a owl:Class ;
+    rdfs:label "Kraftfluss"@de,
+        "Power Flow"@en .
+
+ns1:SelectionStage a owl:Class ;
+    rdfs:label "Auswahlstufe"@de,
+        "Selection Stage"@en ;
+    rdfs:comment "Stage in the selection process (e.g., category selection, detailed configuration)."@en .
+
+ns1:SplineDrive a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Vielkeilverzahnung"@de,
+        "spline drive"@en ;
+    skos:altLabel "V"@en .
+
+ns1:TripodRobot a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Tripodroboter"@de,
+        "Tripod robot"@en ;
+    ns1:applicationNote "Tripod robots often require high torque for short periods for particularly dynamic movements."@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G,
+        ns1:Gearbox_P9G .
+
+ns1:WaferHandlerUltraPrecision a ns1:HighPrecisionApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Halbleiter-Wafer-Handling"@de,
+        "Semiconductor wafer handler"@en ;
+    ns1:applicationNote "Ultra-precise pick-and-place handling for wafer transport stages in semiconductor equipment."^^xsd:string ;
+    ns1:hasSuitableDrive ns1:Gearbox_ZN2,
+        ns1:Motor_Siemens_1PH8,
+        ns1:Motor_Siemens_1PH8_690V,
+        ns1:System_CNCPrecisionCell .
+
+ns1:GearStages a owl:Class ;
+    rdfs:label "Getriebestufigkeit"@de,
+        "Gear Stages"@en .
+
+ns1:HighPrecisionApplication a ns1:Application,
+        ns1:ServoApplication,
+        owl:Class ;
+    rdfs:label "Hochpräzisions-Anwendung"@de,
+        "High Precision Application"@en ;
+    ns1:hasSuitableDrive ns1:Motor_Siemens_1FK7,
+        ns1:System_PrecisionLabeling ;
+    rdfs:subClassOf ns1:ServoApplication .
+
+ns1:HighTempMotor a owl:Class ;
+    rdfs:label "Hochtemperaturmotor"@de,
+        "High Temperature Motor"@en ;
+    rdfs:subClassOf ns1:Motor ;
+    owl:equivalentClass [ a owl:Class ;
+            rdfs:label "HighTempMotor Equivalent"@en ;
+            owl:intersectionOf ( ns1:Motor [ a owl:Restriction ;
+                        owl:hasValue ns1:FanCooling ;
+                        owl:onProperty ns1:coolingType ] [ a owl:Restriction ;
+                        owl:onProperty ns1:operatingTempMax ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 80 ] ) ] ] ) ] .
+
+ns1:HollowShaftWithShrinkDisc a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Hohlwelle mit Schrumpfscheibe"@de,
+        "hollow shaft with shrink disc"@en ;
+    skos:altLabel "H"@en .
+
+ns1:IP66 a ns1:ProtectionClass,
+        owl:NamedIndividual ;
+    rdfs:label "IP66"@de,
+        "IP66"@en ;
+    ns1:protectionRating ns1:IP65 ;
+    skos:altLabel "IP 66"@de .
+
+ns1:LimitedInstallationSpace a ns1:LimitedSpaceApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Anwendung mit begrenztem Bauraum"@de,
+        "Applications with limited installation space"@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF2,
+        ns1:Gearbox_BSF3,
+        ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G .
+
+ns1:LoadType a owl:Class ;
+    rdfs:label "Lasttyp"@de,
+        "Load Type"@en .
+
+ns1:Motor_Siemens_1FK7 a ns1:HighTempMotor,
+        ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens 1FK7"@en ;
+    ns1:catalogNumber "SI-1FK7-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:nominalPower 4.5 ;
+    ns1:nominalTorque 28.0 ;
+    ns1:operatingTempMax 90 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "1FK7"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:HighPrecisionApplication ;
+    ns1:supplyVoltage 400 .
+
+ns1:PortainerCraneOp a ns1:CraneApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Containerbruecken-Betrieb"@de,
+        "Portainer crane operation"@en ;
+    ns1:applicationNote "Container handling cranes at harbor terminals with cyclic high-load operation."^^xsd:string ;
+    ns1:hasSuitableDrive ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF3,
+        ns1:Gearbox_P10G,
+        ns1:Motor_BasicAC,
+        ns1:Motor_SEW_CM90L_Outdoor .
+
+ns1:ResolutionPolicy a owl:Class ;
+    rdfs:label "Auflösungsstrategie"@de,
+        "Resolution Policy"@en ;
+    rdfs:comment "Strategy for resolving missing criterion values."@en .
+
+ns1:ServoApplication a owl:Class ;
+    rdfs:label "Servo-Anwendung"@de,
+        "Servo Application"@en ;
+    rdfs:subClassOf ns1:Application .
+
+ns1:Brake a owl:Class ;
+    rdfs:label "Bremse"@de,
+        "Brake"@en ;
+    rdfs:subClassOf ns1:Component .
+
+ns1:CNCMachineToolAxis a ns1:SystemApplication,
+        owl:NamedIndividual ;
+    rdfs:label "CNC-Werkzeugmaschinenachse"@de,
+        "CNC machine tool axis"@en ;
+    ns1:applicationNote "High-dynamic axis control for milling and turning centers with tight positioning tolerances."^^xsd:string ;
+    ns1:hasSuitableDrive ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN3,
+        ns1:Motor_Siemens_1PH8,
+        ns1:Motor_Siemens_1PH8_690V,
+        ns1:Motor_TestFan60A,
+        ns1:System_CNCPrecisionCell .
+
+ns1:Controller_SEW_MOVI7_690V a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "SEW MOVI7 Controller 690V"@en ;
+    ns1:applicationNote "High-voltage controller for crane and heavy-duty applications."@en ;
+    ns1:brakingResistor true ;
+    ns1:catalogNumber "MOVI7-690V-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF,
+        ns1:Gearbox_PSF,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H,
+        ns1:Motor_SEW_CM90L ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:operatingTempMax 60 ;
+    ns1:operatingTempMin 0 ;
+    ns1:productReference "MOVI7-690V"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:supplyVoltage 690 .
+
+ns1:CoolingType a owl:Class ;
+    rdfs:label "Kühlungsart"@de,
+        "Cooling Type"@en .
+
+ns1:Gearbox_P11G a ns1:PlanetaryGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P11.G-Baureihe"@de,
+        "P11.G Series"@en ;
+    ns1:backlash 4.5 ;
+    ns1:catalogNumber "P11G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVIC_A,
+        ns1:Motor_TestFan60A,
+        ns1:Motor_TestSelf85 ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 3000.0 ;
+    ns1:maxRadialLoad 6800.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_BSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_P10G ;
+    ns1:motorMounting ns1:DirectMounting ;
+    ns1:nominalTorque 240.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole,
+        ns1:SolidShaftWithoutKey ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 3400 ;
+    ns1:reductionRatioMax 170 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P11.G"^^xsd:string ;
+    ns1:shockLoadFactor 2.2 ;
+    ns1:suitableFor ns1:SteelMillCraneOp ;
+    ns1:weight 26.5 .
+
+ns1:HollowShaftWithKey a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Hohlwelle mit Passfeder"@de,
+        "hollow shaft with key"@en ;
+    skos:altLabel "A"@en .
+
+ns1:InsulationClassF a ns1:InsulationClass,
+        owl:NamedIndividual ;
+    rdfs:label "Isolierklasse F"@de,
+        "Insulation Class F"@en ;
+    ns1:meetsRequirementsOf ns1:InsulationClassB .
+
+ns1:Motor_SEW_CM160H a ns1:HighTempMotor,
+        ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM160H"@de,
+        "SEW CM160H"@en ;
+    ns1:catalogNumber "CM160H-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7_690V,
+        ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF2 ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 16.0 ;
+    ns1:nominalTorque 102.0 ;
+    ns1:operatingTempMax 90 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM160H"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CraneApplication,
+        ns1:HoistApplication,
+        ns1:SteelMillCraneOp ;
+    ns1:supplyFrequency 50 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 44.0 .
+
+ns1:Motor_Siemens_1PH8_690V a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens 1PH8 690V"@de,
+        "Siemens 1PH8 690V"@en ;
+    ns1:catalogNumber "SI-1PH8-690"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_Siemens_SINAMICS_S210_690V,
+        ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN2 ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:nominalPower 7.5 ;
+    ns1:nominalTorque 45.0 ;
+    ns1:operatingTempMax 75 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "1PH8-690V"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis,
+        ns1:HighPrecisionPositioning,
+        ns1:WaferHandlerUltraPrecision ;
+    ns1:supplyFrequency 50 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 41.5 .
+
+ns1:MountingType a owl:Class ;
+    rdfs:label "Einbauart"@de,
+        "Mounting Type"@en .
+
+ns1:OperatingContext a owl:Class ;
+    rdfs:label "Betriebskontext"@de,
+        "Operating Context"@en ;
+    rdfs:comment "Environmental, regional, industrial, or duty-cycle context affecting component selection."@en .
+
+ns1:SolidShaftWithKey a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Vollwelle mit Passfeder"@de,
+        "solid shaft with key"@en ;
+    skos:altLabel "K"@en .
+
+ns1:SolidShaftWithoutKey a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Vollwelle ohne Passfeder"@de,
+        "solid shaft without key"@en ;
+    skos:altLabel "N"@en .
+
+ns1:ContinuousLoad a ns1:LoadType,
+        owl:NamedIndividual ;
+    rdfs:label "Dauerbelastung"@de,
+        "continuous load"@en .
+
+ns1:Controller_SEW_MOVIC_A a ns1:DriveController,
+        owl:NamedIndividual ;
+    rdfs:label "SEW MOVI-C Advanced"@de,
+        "SEW MOVI-C Advanced"@en ;
+    ns1:brakingResistor true ;
+    ns1:catalogNumber "MOVIC-A-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF2,
+        ns1:Gearbox_P10G,
+        ns1:Gearbox_P11G,
+        ns1:Gearbox_P9G,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM132F ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:operatingTempMax 65 ;
+    ns1:operatingTempMin -10 ;
+    ns1:productReference "MOVI-C-ADV"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 7.8 .
+
+ns1:CyclicLoad a ns1:LoadType,
+        owl:NamedIndividual ;
+    rdfs:label "Wechsellast"@de,
+        "cyclic load"@en .
+
+ns1:Gearbox_BSF3 a ns1:BevelGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "BS.F3-Baureihe"@de,
+        "BS.F3 Series"@en ;
+    ns1:backlash 3.8 ;
+    ns1:catalogNumber "BSF3-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF2,
+        ns1:Motor_SEW_CM112H ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 2400.0 ;
+    ns1:maxRadialLoad 6500.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_BSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_BSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 130.0 ;
+    ns1:outputConfiguration ns1:HollowShaftWithShrinkDisc,
+        ns1:SolidShaftWithoutKey ;
+    ns1:powerFlow ns1:Perpendicular ;
+    ns1:ratedSpeed 3400 ;
+    ns1:reductionRatioMax 100 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "BS.F3"^^xsd:string ;
+    ns1:shockLoadFactor 2.1 ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:LimitedInstallationSpace,
+        ns1:PortainerCraneOp ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 19.0 .
+
+ns1:Gearbox_P10G a ns1:PlanetaryGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P10.G-Baureihe"@de,
+        "P10.G Series"@en ;
+    ns1:backlash 3.2 ;
+    ns1:catalogNumber "P10G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVIC_A,
+        ns1:Motor_BasicAC,
+        ns1:Motor_TestFan60B ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 2300.0 ;
+    ns1:maxRadialLoad 5000.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_BSF ;
+    ns1:morePreciseThan ns1:Gearbox_BSF ;
+    ns1:motorMounting ns1:AdapterMounting ;
+    ns1:nominalTorque 170.0 ;
+    ns1:outputConfiguration ns1:HollowShaftWithKey,
+        ns1:SolidShaftWithKey ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 3600 ;
+    ns1:reductionRatioMax 110 ;
+    ns1:reductionRatioMin 4 ;
+    ns1:seriesName "P10.G"^^xsd:string ;
+    ns1:shockLoadFactor 1.9 ;
+    ns1:suitableFor ns1:PortainerCraneOp ;
+    ns1:weight 19.8 .
+
+ns1:Gearbox_P9G a ns1:PlanetaryGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P9.G-Baureihe"@de,
+        "P9.G Series"@en ;
+    ns1:backlash 2.0 ;
+    ns1:catalogNumber "P9G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVIC_A,
+        ns1:Gearbox_BSF2,
+        ns1:Motor_SEW_CM132F ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 2900.0 ;
+    ns1:maxRadialLoad 6200.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_P5G ;
+    ns1:morePreciseThan ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 220.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole,
+        ns1:HollowShaftWithShrinkDisc,
+        ns1:SolidShaftWithoutKey ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 3800 ;
+    ns1:reductionRatioMax 150 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P9.G"^^xsd:string ;
+    ns1:shockLoadFactor 2.0 ;
+    ns1:suitableFor ns1:TextileWinderSystem,
+        ns1:TripodRobot ;
+    ns1:weight 24.0 .
+
+ns1:Gearbox_PSC a ns1:PlanetaryGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "PS.C-Baureihe"@de,
+        "PS.C Series"@en ;
+    ns1:backlash 5.0 ;
+    ns1:catalogNumber "PSC-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_ZN,
+        ns1:Motor_SEW_CM71M,
+        ns1:Motor_SEW_CM71M_NA ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 2200.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_ZN ;
+    ns1:moreOptionsThan ns1:Gearbox_ZN ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 40.0 ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 4500 ;
+    ns1:reductionRatioMax 50 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "PS.C"^^xsd:string ;
+    ns1:suitableFor ns1:HighPrecisionPositioning,
+        ns1:LowDynamicsLowPrecision ;
+    ns1:weight 7.8 .
+
+ns1:Gearbox_ZN3 a ns1:CycloidalGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "ZN3-Baureihe"@de,
+        "ZN3 Series"@en ;
+    ns1:backlash 0.6 ;
+    ns1:catalogNumber "ZN3-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_BSF2,
+        ns1:Motor_SEW_CM112H ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 3100.0 ;
+    ns1:maxRadialLoad 8600.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_ZN2 ;
+    ns1:moreExpensiveThan ns1:Gearbox_ZN2 ;
+    ns1:morePreciseThan ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN2 ;
+    ns1:motorMounting ns1:DirectMounting ;
+    ns1:nominalTorque 140.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 3000 ;
+    ns1:reductionRatioMax 180 ;
+    ns1:reductionRatioMin 9 ;
+    ns1:seriesName "ZN3"^^xsd:string ;
+    ns1:shockLoadFactor 2.5 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis,
+        ns1:HighLateralForces,
+        ns1:HighPrecisionPositioning ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 22.4 .
+
+ns1:HoistApplication a ns1:Application,
+        owl:Class ;
+    rdfs:label "Hebezeug-Anwendung"@de,
+        "Hoist Application"@en ;
+    ns1:hasSuitableDrive ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H,
+        ns1:Motor_SEW_CM71M,
+        ns1:Motor_SEW_CM90L_Outdoor ;
+    rdfs:subClassOf ns1:Application .
+
+ns1:IP54 a ns1:ProtectionClass,
+        owl:NamedIndividual ;
+    rdfs:label "IP54"@de,
+        "IP54"@en ;
+    skos:altLabel "IP 54"@de .
+
+ns1:InsulationClass a owl:Class ;
+    rdfs:label "Isolierklasse"@de,
+        "Insulation Class"@en .
+
+ns1:Motor_SEW_CM132F a ns1:HighTempMotor,
+        ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM132F"@de,
+        "SEW CM132F"@en ;
+    ns1:catalogNumber "CM132F-003"^^xsd:string ;
+    ns1:compatibleWith ns1:Brake_SEW_BM30,
+        ns1:Controller_SEW_MOVIC_A,
+        ns1:Gearbox_BSF2,
+        ns1:Gearbox_P9G ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 9.2 ;
+    ns1:nominalTorque 58.0 ;
+    ns1:operatingTempMax 85 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM132F"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:TextileWinderSystem ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 52.0 .
+
+ns1:Motor_SEW_CM188H a ns1:HighTempMotor,
+        ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM188H"@de,
+        "SEW CM188H"@en ;
+    ns1:catalogNumber "CM188H-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7_690V,
+        ns1:Controller_Siemens_SINAMICS_S120_690V,
+        ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF2 ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 22.0 ;
+    ns1:nominalTorque 140.0 ;
+    ns1:operatingTempMax 95 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM188H"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CraneApplication,
+        ns1:HoistApplication,
+        ns1:SteelMillCraneOp ;
+    ns1:supplyFrequency 50 ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 48.0 .
+
+ns1:Motor_SEW_CM90L a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM90L"@en ;
+    ns1:catalogNumber "1234567"^^xsd:string ;
+    ns1:compatibleWith ns1:Brake_SEW_BM15,
+        ns1:Controller_SEW_MOVI7_690V,
+        ns1:Gearbox_BSF ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 3.0 ;
+    ns1:nominalTorque 20.5 ;
+    ns1:operatingTempMax 80 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM90L"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CraneApplication,
+        ns1:SteelMillCraneOp ;
+    ns1:supplyVoltage 690 .
+
+ns1:Motor_Siemens_1PH8 a ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "Siemens 1PH8"@de,
+        "Siemens 1PH8"@en ;
+    ns1:catalogNumber "SI-1PH8-002"^^xsd:string ;
+    ns1:compatibleWith ns1:Brake_Siemens_2LB,
+        ns1:Controller_Siemens_SINAMICS_S210,
+        ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN2 ;
+    ns1:coolingType ns1:SelfCooling ;
+    ns1:insulationClass ns1:InsulationClassF ;
+    ns1:loadType ns1:CyclicLoad ;
+    ns1:manufacturer "Siemens"^^xsd:string ;
+    ns1:nominalPower 7.5 ;
+    ns1:nominalTorque 45.0 ;
+    ns1:operatingTempMax 75 ;
+    ns1:operatingTempMin -15 ;
+    ns1:productReference "1PH8"^^xsd:string ;
+    ns1:protectionClass ns1:IP65 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis,
+        ns1:WaferHandlerUltraPrecision ;
+    ns1:supplyVoltage 400 ;
+    ns1:weight 41.5 .
+
+ns1:SelfCooling a ns1:CoolingType,
+        owl:NamedIndividual ;
+    rdfs:label "Eigenkühlung"@de,
+        "self cooling"@en .
+
+ns1:SteelMillCraneOp a ns1:SteelMillApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Stahlwerk-Kranbetrieb"@de,
+        "Steel mill crane operation"@en ;
+    ns1:applicationNote "Overhead crane duty in steel mill environments up to 90C ambient."^^xsd:string ;
+    ns1:hasSuitableDrive ns1:Gearbox_BSF2,
+        ns1:Gearbox_P11G,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H,
+        ns1:Motor_SEW_CM90L,
+        ns1:Motor_TestSelf85 .
+
+ns1:CraneApplication a ns1:Application,
+        ns1:HoistApplication,
+        owl:Class ;
+    rdfs:label "Krananwendung"@de,
+        "Crane Application"@en ;
+    ns1:hasSuitableDrive ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H,
+        ns1:Motor_SEW_CM90L,
+        ns1:System_CraneHeavyDuty_690V,
+        ns1:System_HighTempCraneUpgrade ;
+    rdfs:subClassOf ns1:HoistApplication .
+
+ns1:FanCooling a ns1:CoolingType,
+        owl:NamedIndividual ;
+    rdfs:label "Fremdbelüftung"@de,
+        "fan cooling"@en ;
+    skos:altLabel "forced cooling"@en .
+
+ns1:FlangeBlockWithoutIndexHole a ns1:OutputConfiguration,
+        owl:NamedIndividual ;
+    rdfs:label "Flanschblock ohne Indexbohrung"@de,
+        "flange block without index hole"@en ;
+    skos:altLabel "B"@en .
+
+ns1:Gearbox a ns1:Component,
+        owl:Class ;
+    rdfs:label "Getriebe"@de,
+        "Gearbox"@en ;
+    rdfs:subClassOf ns1:Component .
+
+ns1:PrecisionGearbox a owl:Class ;
+    rdfs:label "Präzisionsgetriebe"@de,
+        "Precision Gearbox"@en ;
+    rdfs:subClassOf ns1:ServoGearbox ;
+    owl:equivalentClass [ a owl:Class ;
+            rdfs:label "PrecisionGearbox Equivalent"@en ;
+            owl:intersectionOf ( ns1:ServoGearbox [ a owl:Restriction ;
+                        owl:onProperty ns1:backlash ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 3.0 ] ) ] ] ) ] .
+
+ns1:ProtectionClass a owl:Class ;
+    rdfs:label "Schutzart"@de,
+        "Protection Class"@en .
+
+ns1:SystemApplication a ns1:Application,
+        owl:Class ;
+    rdfs:label "Systemanwendung"@de,
+        "System Application"@en ;
+    ns1:hasSuitableDrive ns1:System_Palletizer,
+        ns1:System_PrecisionLabeling ;
+    rdfs:subClassOf ns1:Application .
+
+ns1:ContextConstraintRule a owl:Class ;
+    rdfs:label "Kontext-Einschränkungsregel"@de,
+        "Context Constraint Rule"@en ;
+    rdfs:comment "Rule that infers additional constraints when a specific operating context is detected."@en .
+
+ns1:DriveController a owl:Class ;
+    rdfs:label "Frequenzumrichter"@de,
+        "Drive Controller"@en ;
+    rdfs:subClassOf ns1:Component .
+
+ns1:Gearbox_P7G a ns1:PlanetaryGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P7.G-Baureihe"@de,
+        "P7.G Series"@en ;
+    ns1:backlash 3.0 ;
+    ns1:catalogNumber "P7G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Motor_Siemens_1FK7 ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 4000.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 120.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 4000 ;
+    ns1:reductionRatioMax 100 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P7.G"^^xsd:string ;
+    ns1:suitableFor ns1:HighPrecisionPositioning,
+        ns1:LabelingMachineBeverage,
+        ns1:TripodRobot ;
+    ns1:weight 15.5 .
+
+ns1:HighPrecisionPositioning a ns1:HighPrecisionApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Anwendung mit hochgenauer Positionierung"@de,
+        "Application requiring high-precision positioning"@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G,
+        ns1:Gearbox_P8G,
+        ns1:Gearbox_PSC,
+        ns1:Gearbox_ZN,
+        ns1:Gearbox_ZN2,
+        ns1:Gearbox_ZN3,
+        ns1:Motor_Siemens_1PH8_690V .
+
+ns1:InsulationClassH a ns1:InsulationClass,
+        owl:NamedIndividual ;
+    rdfs:label "Isolierklasse H"@de,
+        "Insulation Class H"@en ;
+    ns1:meetsRequirementsOf ns1:InsulationClassB,
+        ns1:InsulationClassF .
+
+ns1:OutputConfiguration a owl:Class ;
+    rdfs:label "Abtriebsausführung"@de,
+        "Output Configuration"@en .
+
+ns1:SelectionProfile a owl:Class ;
+    rdfs:label "Auswahlprofil"@de,
+        "Selection Profile"@en ;
+    rdfs:comment "Defines required and optional criteria for component selection at a specific stage."@en .
+
+ns1:Application a owl:Class ;
+    rdfs:label "Anwendung"@de,
+        "Application"@en .
+
+ns1:DriveSystem a owl:Class ;
+    rdfs:label "Antriebssystem"@de,
+        "Drive System"@en ;
+    rdfs:comment "A configured assembly of components."@en ;
+    rdfs:subClassOf ns1:Component .
+
+ns1:HighLateralForces a ns1:HighLateralForceApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Anwendung mit hoher Querkraft"@de,
+        "Applications subject to high lateral forces"@en ;
+    ns1:hasSuitableDrive ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF2,
+        ns1:Gearbox_BSF3,
+        ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Gearbox_ZN2,
+        ns1:Gearbox_ZN3,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM132F,
+        ns1:System_HighTempCraneUpgrade .
+
+ns1:PlanetaryGearbox a owl:Class ;
+    rdfs:label "Planetengetriebe"@de,
+        "Planetary Gearbox"@en ;
+    rdfs:subClassOf ns1:ServoGearbox .
+
+ns1:SingleStage a ns1:GearStages,
+        owl:NamedIndividual ;
+    rdfs:label "1-stufig"@de,
+        "1-speed"@en .
+
+ns1:AdapterMounting a ns1:MotorMounting,
+        owl:NamedIndividual ;
+    rdfs:label "Adapteranbau"@de,
+        "adapter mounting"@en .
+
+ns1:Motor_SEW_CM112H a ns1:HighTempMotor,
+        ns1:Motor,
+        owl:NamedIndividual ;
+    rdfs:label "SEW CM112H"@de,
+        "SEW CM112H"@en ;
+    ns1:catalogNumber "CM112H-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Brake_SEW_BM30,
+        ns1:Controller_SEW_MOVIC_A,
+        ns1:Controller_Siemens_SINAMICS_S120_690V,
+        ns1:Gearbox_BSF,
+        ns1:Gearbox_BSF2,
+        ns1:Gearbox_BSF3,
+        ns1:Gearbox_ZN3 ;
+    ns1:coolingType ns1:FanCooling ;
+    ns1:insulationClass ns1:InsulationClassH ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:nominalPower 5.5 ;
+    ns1:nominalTorque 35.0 ;
+    ns1:operatingTempMax 95 ;
+    ns1:operatingTempMin -20 ;
+    ns1:productReference "CM112H"^^xsd:string ;
+    ns1:protectionClass ns1:IP66 ;
+    ns1:suitableFor ns1:CraneApplication,
+        ns1:HighLateralForces,
+        ns1:HoistApplication,
+        ns1:SteelMillCraneOp ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 38.0 .
+
+ns1:ShockLoad a ns1:LoadType,
+        owl:NamedIndividual ;
+    rdfs:label "Stoßbelastung"@de,
+        "shock load"@en ;
+    skos:altLabel "Schlagbelastung"@de,
+        "Stoßlast"@de,
+        "impact load"@en .
+
+ns1:Gearbox_P6G a ns1:PlanetaryGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P6.G-Baureihe"@de,
+        "P6.G Series"@en ;
+    ns1:backlash 3.0 ;
+    ns1:catalogNumber "P6G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7,
+        ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Motor_Siemens_1FK7 ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 3200.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 80.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithIndexHole,
+        ns1:FlangeBlockWithoutIndexHole,
+        ns1:HollowShaftWithKey,
+        ns1:HollowShaftWithShrinkDisc,
+        ns1:SolidShaftWithKey,
+        ns1:SolidShaftWithoutKey,
+        ns1:SplineDrive ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 4000 ;
+    ns1:reductionRatioMax 100 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P6.G"^^xsd:string ;
+    ns1:suitableFor ns1:HighPrecisionPositioning,
+        ns1:LabelingMachineBeverage,
+        ns1:LimitedInstallationSpace,
+        ns1:TripodRobot ;
+    ns1:weight 12.0 .
+
+ns1:Gearbox_P8G a ns1:PlanetaryGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P8.G-Baureihe"@de,
+        "P8.G Series"@en ;
+    ns1:backlash 2.5 ;
+    ns1:catalogNumber "P8G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_Siemens_SINAMICS_S210,
+        ns1:Controller_Siemens_SINAMICS_S210_690V,
+        ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Gearbox_ZN2,
+        ns1:Motor_Siemens_1PH8,
+        ns1:Motor_Siemens_1PH8_690V ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 2100.0 ;
+    ns1:maxRadialLoad 4800.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_PSC ;
+    ns1:morePreciseThan ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 160.0 ;
+    ns1:outputConfiguration ns1:HollowShaftWithKey,
+        ns1:SolidShaftWithKey,
+        ns1:SplineDrive ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 4000 ;
+    ns1:reductionRatioMax 120 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P8.G"^^xsd:string ;
+    ns1:shockLoadFactor 1.8 ;
+    ns1:suitableFor ns1:CNCMachineToolAxis,
+        ns1:HighPrecisionPositioning ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 18.5 .
+
+ns1:SelectionCriterion a owl:Class ;
+    rdfs:label "Auswahlkriterium"@de,
+        "Selection Criterion"@en ;
+    rdfs:comment "A single criterion within a selection profile, specifying path, cardinality, and resolution policy."@en .
+
+ns1:StraightLine a ns1:PowerFlow,
+        owl:NamedIndividual ;
+    rdfs:label "geradlinig"@de,
+        "straight-line"@en .
+
+ns1:Gearbox_P5G a ns1:PlanetaryGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "P5.G-Baureihe"@de,
+        "P5.G Series"@en ;
+    ns1:backlash 3.0 ;
+    ns1:catalogNumber "P5G-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7,
+        ns1:Gearbox_PSF,
+        ns1:Gearbox_ZN,
+        ns1:Motor_Siemens_1FK7 ;
+    ns1:gearStages ns1:ThreeStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 2500.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 50.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithIndexHole,
+        ns1:FlangeBlockWithoutIndexHole,
+        ns1:HollowShaftWithKey,
+        ns1:HollowShaftWithShrinkDisc,
+        ns1:SolidShaftWithKey,
+        ns1:SolidShaftWithoutKey,
+        ns1:SplineDrive ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 4000 ;
+    ns1:reductionRatioMax 100 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "P5.G"^^xsd:string ;
+    ns1:suitableFor ns1:HighPrecisionPositioning,
+        ns1:LabelingMachineBeverage,
+        ns1:LimitedInstallationSpace,
+        ns1:TripodRobot ;
+    ns1:weight 8.5 .
+
+ns1:ThreeStage a ns1:GearStages,
+        owl:NamedIndividual ;
+    rdfs:label "3-stufig"@de,
+        "3-speed"@en .
+
+ns1:TwoStage a ns1:GearStages,
+        owl:NamedIndividual ;
+    rdfs:label "2-stufig"@de,
+        "2-speed"@en .
+
+ns1:DirectMounting a ns1:MotorMounting,
+        owl:NamedIndividual ;
+    rdfs:label "Motordirektanbau"@de,
+        "direct engine mounting"@en .
+
+ns1:Gearbox_ZN a ns1:CycloidalGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "ZN-Baureihe"@de,
+        "ZN Series"@en ;
+    ns1:backlash 1.0 ;
+    ns1:catalogNumber "ZN-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G,
+        ns1:Gearbox_P8G,
+        ns1:Gearbox_PSC,
+        ns1:Gearbox_PSF ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 3500.0 ;
+    ns1:morePreciseThan ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G,
+        ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:DirectMounting ;
+    ns1:nominalTorque 55.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:quieterThan ns1:Gearbox_PSC ;
+    ns1:ratedSpeed 3000 ;
+    ns1:reductionRatioMax 100 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "ZN"^^xsd:string ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:HighPrecisionPositioning,
+        ns1:PackagingMachinePalletizer ;
+    ns1:weight 9.2 .
+
+ns1:Gearbox_ZN2 a ns1:CycloidalGearbox,
+        ns1:PrecisionGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "ZN2-Baureihe"@de,
+        "ZN2 Series"@en ;
+    ns1:backlash 0.8 ;
+    ns1:catalogNumber "ZN2-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_Siemens_SINAMICS_S210,
+        ns1:Controller_Siemens_SINAMICS_S210_690V,
+        ns1:Gearbox_P8G,
+        ns1:Motor_Siemens_1PH8,
+        ns1:Motor_Siemens_1PH8_690V ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 2600.0 ;
+    ns1:maxRadialLoad 7200.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_PSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_PSF ;
+    ns1:morePreciseThan ns1:Gearbox_P8G,
+        ns1:Gearbox_PSF ;
+    ns1:motorMounting ns1:DirectMounting ;
+    ns1:nominalTorque 85.0 ;
+    ns1:outputConfiguration ns1:FlangeBlockWithoutIndexHole,
+        ns1:SplineDrive ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:ratedSpeed 3200 ;
+    ns1:reductionRatioMax 140 ;
+    ns1:reductionRatioMin 7 ;
+    ns1:seriesName "ZN2"^^xsd:string ;
+    ns1:shockLoadFactor 2.3 ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:HighPrecisionPositioning,
+        ns1:WaferHandlerUltraPrecision ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 16.2 .
+
+ns1:Gearbox_BSF2 a ns1:BevelGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "BS.F2-Baureihe"@de,
+        "BS.F2 Series"@en ;
+    ns1:backlash 3.5 ;
+    ns1:catalogNumber "BSF2-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVIC_A,
+        ns1:Controller_Siemens_SINAMICS_S120_690V,
+        ns1:Gearbox_BSF3,
+        ns1:Gearbox_P9G,
+        ns1:Gearbox_ZN3,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM132F,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxAxialLoad 1800.0 ;
+    ns1:maxRadialLoad 5200.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_BSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_BSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 95.0 ;
+    ns1:outputConfiguration ns1:HollowShaftWithKey,
+        ns1:SolidShaftWithKey ;
+    ns1:powerFlow ns1:Perpendicular ;
+    ns1:ratedSpeed 3600 ;
+    ns1:reductionRatioMax 80 ;
+    ns1:reductionRatioMin 4 ;
+    ns1:seriesName "BS.F2"^^xsd:string ;
+    ns1:shockLoadFactor 1.9 ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:LimitedInstallationSpace,
+        ns1:SteelMillCraneOp ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 14.5 .
+
+ns1:IP65 a ns1:ProtectionClass,
+        owl:NamedIndividual ;
+    rdfs:label "IP65"@de,
+        "IP65"@en ;
+    ns1:protectionRating ns1:IP55 ;
+    skos:altLabel "IP 65"@de .
+
+ns1:gearStages a owl:ObjectProperty ;
+    rdfs:label "Getriebestufigkeit"@de,
+        "gear stages"@en ;
+    rdfs:domain ns1:ServoGearbox ;
+    rdfs:range ns1:GearStages .
+
+ns1:Gearbox_BSF a ns1:BevelGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "BS.F-Baureihe"@de,
+        "BS.F Series"@en ;
+    ns1:backlash 4.0 ;
+    ns1:catalogNumber "BSF-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7,
+        ns1:Controller_SEW_MOVI7_690V,
+        ns1:Motor_SEW_CM112H,
+        ns1:Motor_SEW_CM160H,
+        ns1:Motor_SEW_CM188H,
+        ns1:Motor_SEW_CM90L,
+        ns1:Motor_SEW_CM90L_Outdoor ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:loadType ns1:ShockLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 3000.0 ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 75.0 ;
+    ns1:outputConfiguration ns1:HollowShaftWithKey,
+        ns1:HollowShaftWithShrinkDisc,
+        ns1:SolidShaftWithKey,
+        ns1:SolidShaftWithoutKey ;
+    ns1:powerFlow ns1:Perpendicular ;
+    ns1:ratedSpeed 3500 ;
+    ns1:reductionRatioMax 50 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "BS.F"^^xsd:string ;
+    ns1:suitableFor ns1:HighLateralForces,
+        ns1:LimitedInstallationSpace,
+        ns1:PortainerCraneOp ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 11.5 .
+
+ns1:Gearbox_PSF a ns1:PlanetaryGearbox,
+        ns1:ServoGearbox,
+        owl:NamedIndividual ;
+    rdfs:label "PS.F-Baureihe"@de,
+        "PS.F Series"@en ;
+    ns1:backlash 5.0 ;
+    ns1:catalogNumber "PSF-001"^^xsd:string ;
+    ns1:compatibleWith ns1:Controller_SEW_MOVI7,
+        ns1:Controller_SEW_MOVI7_690V,
+        ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G,
+        ns1:Gearbox_P8G,
+        ns1:Gearbox_ZN ;
+    ns1:gearStages ns1:TwoStage ;
+    ns1:lessPreciseThan ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G ;
+    ns1:loadType ns1:ContinuousLoad ;
+    ns1:manufacturer "SEW-Eurodrive"^^xsd:string ;
+    ns1:maxRadialLoad 2800.0 ;
+    ns1:moreEfficientThan ns1:Gearbox_BSF ;
+    ns1:moreExpensiveThan ns1:Gearbox_BSF,
+        ns1:Gearbox_P5G,
+        ns1:Gearbox_P6G,
+        ns1:Gearbox_P7G ;
+    ns1:morePreciseThan ns1:Gearbox_BSF ;
+    ns1:motorMounting ns1:AdapterMounting,
+        ns1:DirectMounting ;
+    ns1:nominalTorque 65.0 ;
+    ns1:powerFlow ns1:StraightLine ;
+    ns1:quieterThan ns1:Gearbox_ZN ;
+    ns1:ratedSpeed 5000 ;
+    ns1:reductionRatioMax 50 ;
+    ns1:reductionRatioMin 5 ;
+    ns1:seriesName "PS.F"^^xsd:string ;
+    ns1:suitableFor ns1:FlyingSawWoodworking,
+        ns1:HighLateralForces,
+        ns1:PackagingMachinePalletizer ;
+    ns1:supplyVoltage 690 ;
+    ns1:weight 10.2 .
+
+ns1:Motor a ns1:Component,
+        owl:Class ;
+    rdfs:label "Motor"@de,
+        "Motor"@en ;
+    rdfs:comment "Electric motor for drive systems."@en ;
+    rdfs:subClassOf ns1:Component .
+
+ns1:Component a owl:Class ;
+    rdfs:label "Komponente"@de,
+        "Component"@en ;
+    rdfs:comment "Abstract superclass for all drive system components."@en .
+
+ns1:ServoGearbox a owl:Class ;
+    rdfs:label "Servogetriebe"@de,
+        "Servo Gearbox"@en ;
+    rdfs:comment "Precision servo gearbox for dynamic applications."@en ;
+    rdfs:subClassOf ns1:Gearbox .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF2 ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P11G ;
+    owl:targetIndividual ns1:TwoStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P6G ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN2 ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P9G ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P10G ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN3 ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF3 ;
+    owl:targetIndividual ns1:TwoStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P9G ;
+    owl:targetIndividual ns1:TwoStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P8G ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:suitableFor ;
+    owl:sourceIndividual ns1:Motor_SEW_CM90L ;
+    owl:targetIndividual ns1:HighPrecisionApplication .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN2 ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P10G ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF3 ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P8G ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF2 ;
+    owl:targetIndividual ns1:ThreeStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_P11G ;
+    owl:targetIndividual ns1:SingleStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_ZN3 ;
+    owl:targetIndividual ns1:TwoStage .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:assertionProperty ns1:gearStages ;
+    owl:sourceIndividual ns1:Gearbox_BSF ;
+    owl:targetIndividual ns1:ThreeStage .
+
